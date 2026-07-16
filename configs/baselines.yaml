@@ -1,0 +1,19 @@
+data:
+  root: ""
+  val_csv: "data/val_manifest.csv"
+  image_size: [256, 256]
+  range: [0, 255]
+
+nlm:
+  h: 10.0
+  template_window_size: 5
+  search_window_size: 15
+
+bm4d:
+  enabled: false
+  sigma_f01:
+  depth: 8
+  profile: "np"
+
+output_dir: "outputs/baselines"
+

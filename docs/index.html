@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cascade Edge-Attention DWI Denoising</title>
+    <meta
+      name="description"
+      content="A public code repository for cascade edge-attention DWI denoising."
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Cascade Edge-Attention DWI Denoising</h1>
+      <p class="lead">
+        A PyTorch implementation for high-b-value DWI denoising based on a
+        cascade strategy and edge-constrained self-attention.
+      </p>
+
+      <section>
+        <h2>Overview</h2>
+        <p>
+          This repository is prepared as a normal GitHub code release. It keeps
+          the original training workflow as much as possible and changes the
+          model part to the paper-aligned cascade denoising model: DnCNN coarse
+          denoising, Sobel low-b edge constraint, Transformer refinement, and
+          two-stage MSE supervision.
+        </p>
+      </section>
+
+      <section>
+        <h2>Quantitative Results</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>PSNR</th>
+              <th>SSIM</th>
+              <th>VIF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Brain DWI</td>
+              <td>34.17 dB</td>
+              <td>0.910</td>
+              <td>0.832</td>
+            </tr>
+            <tr>
+              <td>Breast DWI</td>
+              <td>34.42 dB</td>
+              <td>0.870</td>
+              <td>0.883</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Repository Contents</h2>
+        <ul>
+          <li><code>scripts/trainmain.py</code>: training entry based on the original trainmain workflow.</li>
+          <li><code>src/cascade_edge_attention/model.py</code>: paper-aligned model implementation.</li>
+          <li><code>src/cascade_edge_attention/data.py</code>: manifest dataset compatible with original CSV columns.</li>
+          <li><code>src/cascade_edge_attention/metrics.py</code>: PSNR, SSIM, and VIF-style metrics.</li>
+          <li><code>configs/paper_default.yaml</code>: public config without local data paths.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Data Policy</h2>
+        <p>
+          No clinical images, dataset folders, CSV manifests, model weights, or
+          generated training outputs are included in this repository.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

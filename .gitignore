@@ -1,0 +1,35 @@
+# Data and private manifests
+data/**
+!data/
+!data/README.md
+*.csv
+image_dataset*.csv
+BRAIN_huizong/
+
+# Model weights and training outputs
+checkpoints/
+outputs/
+runs/
+results/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npz
+*.npy
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+

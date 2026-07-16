@@ -1,0 +1,67 @@
+use_gpu: true
+num_workers: 0
+batch_size: 4
+num_epochs: 100
+save_step: 1
+visualize_step: 2
+last_epoch: 0
+checkpoints_dir: "./checkpoints_enhanced"
+
+learn:
+  lr: 0.00001
+  beta1: 0.9
+  beta2: 0.999
+  weight_decay: 0.0001
+  step_size: 30
+  gamma: 0.5
+
+dataset:
+  dataset_type: "train"
+  train:
+    csv_file: "data/train_manifest.csv"
+    root_dir: ""
+    range: [0, 255]
+    aux_col: "b0_path"
+    aux_missing_strategy: "zeros"
+  test:
+    csv_file: "data/test_manifest.csv"
+    root_dir: ""
+    range: [0, 255]
+    aux_col: "b0_path"
+    aux_missing_strategy: "zeros"
+
+image_size:
+  height: 256
+  width: 256
+
+test_interval: 3
+
+model:
+  modeltype: "hpdn"
+  name: "hpdenoise"
+  hpdn:
+    input_ch: 2
+    out_ch: 1
+    base_ch: 64
+    depth: 4
+    pretrain: false
+    stage1_type: "dncnn"
+    stage1_base_ch: 64
+    stage1_dncnn_depth: 17
+    edge_channels: 64
+    transformer_dim: 64
+    transformer_heads: 4
+    transformer_layers: 4
+    transformer_mlp_dim: 256
+    attention_resolution: 32
+
+loss:
+  use_two_stage_loss: true
+  two_stage:
+    coarse_weight: 0.5
+    final_weight: 0.5
+
+metrics:
+  - "psnr"
+  - "ssim"
+  - "vif"
